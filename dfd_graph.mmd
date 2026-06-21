@@ -1,0 +1,39 @@
+flowchart TD
+    %% External Entities (Actors)
+    Admin["Admin"]
+    Teacher["Teacher"]
+    Student["Student (Physical)"]
+
+    %% Processes
+    P1("1.0 Manage Users & Rosters (Admin)")
+    P2("2.0 Face Detection\n(Algorithm: MTCNN / RetinaFace)")
+    P3("3.0 Face Embedding Generation\n(Model: FaceNet / ArcFace)")
+    P4("4.0 Match Encodings & Mark Attendance\n(Metric: Cosine Similarity / Euclidean Distance)")
+    P5("5.0 Generate Reports (CSV)")
+
+    %% Data Stores
+    DS1[("D1: Users & Student Embeddings Database")]
+    DS2[("D2: Attendance Logs Database")]
+
+    %% Administrative Data Flows
+    Admin -- "Register Students & Teachers" --> P1
+    P1 -- "Store User Details & Embeddings" --> DS1
+
+    %% Attendance Capture Data Flows
+    Teacher -- "Initiate Webcam Session" --> P2
+    Student -- "Live Video Feed" --> P2
+    
+    P2 -- "Cropped & Aligned Face Frame" --> P3
+    P3 -- "Generate 512-dim Embedding Vector" --> P4
+    DS1 -- "Fetch Enrolled Student Embeddings" --> P4
+    
+    P4 -- "Recognized Student ID & Confidence" --> P5
+    P5 -- "Mark Present / Log Attendance" --> DS2
+    
+    %% Report Download Data Flows
+    Admin -- "Specify Date / Class Filter" --> P5
+    Teacher -- "Specify Date / Class Filter" --> P5
+    
+    DS2 -- "Retrieve Attendance Logs" --> P5
+    P5 -- "Export CSV Report" --> Admin
+    P5 -- "Export CSV Report" --> Teacher

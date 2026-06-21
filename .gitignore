@@ -1,0 +1,26 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+
+# Environments
+venv/
+.venv/
+env/
+.env
+
+# Database and dynamic data
+*.db
+*.sqlite3
+data/
+
+# IDE/Editor config
+.idea/
+.vscode/
+*.suo
+*.sw?
